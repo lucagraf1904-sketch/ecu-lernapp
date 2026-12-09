@@ -235,6 +235,17 @@ body[data-p="1"][data-g="0"] #rail{display:flex;flex:0 0 64px;position:sticky;to
 .goal{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);margin-bottom:6px}
 .goal>div:nth-child(2){flex:1 1 180px}.goal b{display:block;font-size:15px}.goal p{margin:0;font-size:13px;color:var(--mut)}
 .ring{flex:none;width:40px;height:40px;border-radius:50%;background:conic-gradient(var(--acc) var(--p,0%),var(--line) 0);display:grid;place-items:center}.ring i{width:28px;height:28px;border-radius:50%;background:var(--panel);display:block}
+.hero{border-radius:18px;padding:16px;background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 55%,#000));color:#fff;margin-bottom:10px}
+.hero h2{margin:0 0 2px;font-size:20px;color:#fff}.hero p{margin:0 0 10px;opacity:.9;font-size:14px}
+.hero .pri{background:#fff;color:#111;border-color:#fff;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{display:block;text-align:left;border-radius:16px;padding:12px;min-height:84px}.tile b{display:block;line-height:1.25;font-size:14px}.tile small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.tile.big{grid-column:1/-1}
+.fc{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:20px;min-height:220px;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:left;width:100%;font-size:17px;line-height:1.4;cursor:pointer}
+.fc .lab{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}.fc .ans{color:var(--ok);font-weight:600}.fc .why{font-size:14px;color:var(--mut)}
+.rate{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.rate button{min-height:52px;font-size:13px}
+.chips2{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px}.chips2 button{flex:none;min-height:34px;padding:0 12px;border-radius:99px}.chips2 button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.plan{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.plan input{min-height:40px;border:1px solid var(--line);border-radius:6px;padding:0 8px;background:var(--panel);color:var(--ink);font:inherit}
 .stg{margin:22px 4px 8px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--mut);letter-spacing:.03em;text-transform:uppercase}.stg:after{content:"";flex:1;height:1px;background:var(--line)}
 .path{display:flex;flex-direction:column;gap:8px}
 .node{display:flex;align-items:center;gap:14px;text-align:left;border-radius:16px;padding:12px 14px;min-height:72px;width:100%;max-width:420px}
@@ -1090,14 +1101,14 @@ function enterCtx(ctx,eng){
 function setArea(a){if(a===S.area||APP==='lern')return;stash();S.area=a;if(a==='lern')enterCtx('lern');else{enterCtx('prog',S.progEng||'cgqb');S.pv=S.pv||'garage'}update();window.scrollTo&&window.scrollTo(0,0)}
 function pickEngine(id){stash();enterCtx('prog',id);S.area='prog';S.pv='edit';update();window.scrollTo&&window.scrollTo(0,0)}
 function setGear(g){stash();S.ws[S.act.eng].gear=g;enterCtx('prog',S.act.eng);update()}
-function go(n){if(S.area==='lern'){if(n==='lern'){S.course.view='lern';S.course.open=false}else if(n==='rev'){S.course.view='lern';S.course.sel=STUFEN.length;S.course.open=true}else{S.course.view='werk';S.course.mview=n}}else if(n==='garage'){S.pv='garage';S.panel=null}else if(n==='edit'){S.pv='edit';S.panel=null}else{S.pv='edit';S.panel=n}update();if(S.area==='lern'||n==='garage')window.scrollTo&&window.scrollTo(0,0)}
+function go(n){if(S.area==='lern'){if(n==='home'||n==='cards'){S.course.view='lern';S.course.open=false;S.course.pm=n}else if(n==='lern'){S.course.view='lern';S.course.open=false;S.course.pm='path'}else if(n==='rev'){S.course.view='lern';S.course.sel=STUFEN.length;S.course.open=true}else{S.course.view='werk';S.course.mview=n}}else if(n==='garage'){S.pv='garage';S.panel=null}else if(n==='edit'){S.pv='edit';S.panel=null}else{S.pv='edit';S.panel=n}update();if(S.area==='lern'||n==='garage')window.scrollTo&&window.scrollTo(0,0)}
 function applyView(){const lernA=S.area==='lern',l=lernA&&S.course.view==='lern';if(!lernA&&(S.pv==='bench'||S.pv==='extras'||S.pv==='ask')){S.panel=S.pv;S.pv='edit'}const pv=S.pv||'garage',gar=!lernA&&pv==='garage',pn=(!lernA&&!gar)?(S.panel||''):(lernA&&!l&&(S.course.mview||'edit')==='edit'?'coach':'');
  $('portal').hidden=!l;$('scen').hidden=!lernA||l||!S.scen;$('guide').hidden=!lernA||l||!!S.scen;$('garage').hidden=!gar;document.querySelectorAll('#sidePanel .pp').forEach(e=>{e.hidden=e.dataset.p!==pn});$('benchBox').hidden=!lernA;$('progBar').hidden=lernA||gar;
  document.querySelector('main').hidden=l||gar;$('tasksBox').hidden=!lernA;$('ask').hidden=false;
  const m=lernA?(S.course.mview||'edit'):'prog';
  document.body.dataset.p=lernA?'':'1';document.body.dataset.g=gar?'1':'0';document.body.dataset.pp=pn;document.body.dataset.v=l?'lern':'werk';document.body.dataset.m=m;
- const items=lernA?[['lern','Pfad'],['edit','Üben'],['bench','Prüfstand'],['rev','Wiederholen'],['ask','Fragen']]:[['edit','Editor'],['bench','Prüfstand'],['extras','Extras'],['gear','Getriebe'],['fault','Fehler']];
- const cur=lernA?(l?(S.course.open&&S.course.sel>=STUFEN.length?'rev':'lern'):m):(gar?'':(pn&&pn!=='ask'?pn:pn?'':'edit'));
+ const items=lernA?[['home','Start'],['lern','Pfad'],['cards','Karten'],['edit','Üben'],['bench','Prüfstand'],['ask','Fragen']]:[['edit','Editor'],['bench','Prüfstand'],['extras','Extras'],['gear','Getriebe'],['fault','Fehler']];
+ const cur=lernA?(l?(S.course.open?'lern':(S.course.pm||'home')==='home'?'home':S.course.pm==='cards'?'cards':'lern'):m):(gar?'':(pn&&pn!=='ask'?pn:pn?'':'edit'));
  $('bnav').style.gridTemplateColumns='repeat('+items.length+',1fr)';$('bnav').innerHTML=items.map(x=>'<button type="button" data-n="'+x[0]+'" class="'+(x[0]===cur?'on':'')+'">'+x[1]+'</button>').join('');
  const sub=lernA?[['lern','Lernpfad'],['edit','Übungswerkstatt']]:[];
  const sc=lernA?(l?'lern':'edit'):'';
@@ -1296,10 +1307,51 @@ function logTable(k){const res=dataLog(k);return '<div class="scroll"><table cla
 function allQs(){return STUFEN.flatMap(x=>x.quiz.concat(x.dataq?dataQs():[]))}
 function wrongQs(){return allQs().filter(q=>{const st=qst(q.id);return st&&st.pick!==q.a})}
 function renderChips(){const P=STUFEN.map(stufeProg),tot=P.reduce((a,p)=>a+p.n,0),dn=P.reduce((a,p)=>a+p.d,0);$('hdStreak').textContent='🔥 '+streak()+' Tag'+(streak()===1?'':'e');$('hdPct').textContent=Math.round(dn/tot*100)+' %'}
+
+/* ===== Start, Karteikarten, Lernplan ===== */
+const goalN=()=>S.course.goal||10;
+const dayNo=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
+const IV=[1,2,4,8,16,32];
+const deckQs=()=>{const k=S.course.cdeck;return k>=0&&k<STUFEN.length?STUFEN[k].quiz.concat(STUFEN[k].dataq?dataQs():[]):allQs()};
+const cardOf=id=>{S.course.cards=S.course.cards||{};return S.course.cards[id]};
+function cardQueue(qs){const t=dayNo(),due=[],nw=[];qs.forEach(q=>{const c=cardOf(q.id);if(!c)nw.push(q);else if(c.due<=t)due.push(q)});
+ due.sort((a,b)=>(cardOf(a.id).lt||0)-(cardOf(b.id).lt||0));return {due,nw}}
+let CF=false;
+function dueAll(){return cardQueue(allQs())}
+function planInfo(tot,dn){const pl=S.course.plan;if(!pl)return null;const t=new Date(pl+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);const days=Math.round((t-n)/864e5);const rest=tot-dn;
+ if(days<0)return {late:true,rest};const per=Math.ceil(rest/Math.max(1,days+1));return {days,rest,per}}
+function homeHtml(P,tot,dn,W,nx,today){const goal=goalN(),pct=Math.min(100,Math.round(today/goal*100)),q=dueAll(),nDue=q.due.length,nNew=q.nw.length,pi=planInfo(tot,dn);
+ let h='<div class="hero"><h2>'+(today>=goal?'Tagesziel erreicht':'Weiterlernen')+'</h2><p>'+(nx<0?'Alle Stufen abgeschlossen. Halte dein Wissen mit Karteikarten frisch.':'Nächste Stufe: '+(nx+1)+'. '+STUFEN[nx].t)+'</p>'+(nx<0?'':'<button type="button" class="pri" data-st="'+nx+'">Stufe '+(nx+1)+' öffnen</button>')+'</div>';
+ h+='<div class="goal"><div class="ring" style="--p:'+pct+'%"><i></i></div><div><b>Tagesziel: '+Math.min(today,goal)+' von '+goal+'</b><p>🔥 Serie '+streak()+' Tag(e) · Gesamt '+Math.round(dn/tot*100)+' %</p></div><span><button type="button" data-ca="goal-" aria-label="Ziel senken">−</button> <button type="button" data-ca="goal+" aria-label="Ziel erhöhen">+</button></span></div>';
+ h+='<div class="tiles" style="margin-top:10px"><button type="button" class="tile" data-ca="nav:cards"><b>🃏 Karteikarten</b><small>'+nDue+' fällig · '+nNew+' neu</small></button><button type="button" class="tile" data-st="'+STUFEN.length+'"><b>↻ Wiederholung</b><small>'+W.length+' falsch beantwortet</small></button></div>';
+ h+='<div class="stg">Lernplan</div><div class="box"><div class="plan"><label for="planDate">Zieldatum</label><input type="date" id="planDate" value="'+(S.course.plan||'')+'"></div>';
+ if(!pi)h+='<p class="note" style="margin-bottom:0">Setze ein Datum, bis zu dem du durch sein willst. Ich rechne dir das Tagespensum aus.</p>';
+ else if(pi.late)h+='<p class="note" style="margin-bottom:0">Das Datum liegt in der Vergangenheit. Wähle ein neues.</p>';
+ else h+='<p style="margin:8px 0 0"><b>'+pi.rest+' Aufgaben und Fragen offen, '+(pi.days+1)+' Tag(e) Zeit:</b> etwa '+pi.per+' pro Tag. Heute erledigt: '+today+'.</p>';
+ h+='</div><div class="stg">Themen</div><div class="tiles">';
+ STUFEN.forEach((y,i)=>{const pr=P[i],dn2=pr.d>=pr.n;h+='<button type="button" class="tile" data-st="'+i+'"><b>'+(dn2?'✓ ':'')+(i+1)+'. '+y.t+'</b><small>'+y.lv+' · '+pr.d+'/'+pr.n+'</small><div class="pbar"><i style="width:'+Math.round(pr.d/pr.n*100)+'%"></i></div></button>'});
+ return h+'</div>'+LEG}
+function cardsHtml(){const dk=S.course.cdeck===undefined?-1:S.course.cdeck;S.course.cdeck=dk;const qs=deckQs(),Q=cardQueue(qs),all=Q.due.concat(Q.nw),cur=all[0];
+ let h='<div class="chips2"><button type="button" data-ca="deck:-1" class="'+(dk<0?'on':'')+'">Alle</button>'+STUFEN.map((y,i)=>'<button type="button" data-ca="deck:'+i+'" class="'+(dk===i?'on':'')+'">'+(i+1)+'. '+y.t.split(':')[0]+'</button>').join('')+'</div>';
+ h+='<p class="note" style="margin:0 0 8px">'+Q.due.length+' fällig · '+Q.nw.length+' neu · '+qs.length+' Karten im Stapel</p>';
+ if(!cur)return h+'<div class="box"><h2>Für heute fertig</h2><p>Keine Karte ist fällig. Die nächsten kommen automatisch zurück, wenn ihr Intervall abläuft.</p><button type="button" class="pri" data-ca="nav:home">Zur Startseite</button></div>';
+ h+='<button type="button" class="fc" data-ca="flip"><span class="lab">'+(CF?'Antwort':'Frage')+(cardOf(cur.id)?'':' · neu')+'</span><span>'+cur.q+'</span>'+(CF?'<span class="ans">'+cur.o[cur.a]+'</span><span class="why">'+cur.why+'</span>':'<span class="why">Tippen, um die Antwort zu zeigen</span>')+'</button>';
+ if(CF)h+='<div class="rate"><button type="button" data-ca="r0">Nochmal</button><button type="button" data-ca="r1">Schwer</button><button type="button" data-ca="r2">Gut</button><button type="button" data-ca="r3">Leicht</button></div>';
+ return h+'<p class="note" style="margin-top:10px">Wiederholung nach festen Intervallen (1, 2, 4, 8, 16, 32 Tage). „Nochmal“ kommt heute wieder.</p>'}
+function cardAct(a){const tgt=S.course;
+ if(a==='flip'){CF=!CF;renderPortal();return}
+ if(a.startsWith('deck:')){tgt.cdeck=+a.slice(5);CF=false}
+ else if(a==='goal+'||a==='goal-'){tgt.goal=Math.max(1,Math.min(100,goalN()+(a==='goal+'?1:-1)))}
+ else if(a.startsWith('nav:')){const n=a.slice(4);if(n==='path'){tgt.pm='path'}else tgt.pm=n;tgt.open=false;tgt.view='lern'}
+ else if(a[0]==='r'&&a.length===2){const qs=deckQs(),Q=cardQueue(qs),cur=Q.due.concat(Q.nw)[0];if(!cur)return;const r=+a[1],c=cardOf(cur.id)||{b:0};
+  let b=r===0?0:r===1?c.b:r===2?c.b+1:c.b+2;b=Math.max(0,Math.min(5,b));S.course.cards[cur.id]={b,due:dayNo()+(r===0?0:IV[b]),lt:Date.now()};CF=false;bump()}
+ update();save();window.scrollTo&&window.scrollTo(0,0)}
 function renderPortal(){const el=$('portal');if(S.area!=='lern'||S.course.view!=='lern')return;
  const P=STUFEN.map(stufeProg),tot=P.reduce((a,p)=>a+p.n,0),dn=P.reduce((a,p)=>a+p.d,0),W=wrongQs(),nW=STUFEN.length,sx=Math.min(S.course.sel,nW),nx=P.findIndex(p=>p.d<p.n),today=(S.course.days||{})[dayKey()]||0;
  let h='';const open=!!S.course.open;
- if(!open){const goal=5,pct=Math.min(100,Math.round(today/goal*100));
+ if(!open&&(S.course.pm||'home')==='home'){el.innerHTML=homeHtml(P,tot,dn,W,nx,today);return}
+ if(!open&&S.course.pm==='cards'){el.innerHTML=cardsHtml();return}
+ if(!open){const goal=goalN(),pct=Math.min(100,Math.round(today/goal*100));
   h+='<div class="goal"><div class="ring" style="--p:'+pct+'%"><i></i></div><div><b>Tagesziel: '+Math.min(today,goal)+' von '+goal+' Antworten</b><p>Serie: '+streak()+' Tag(e) in Folge · Gesamt '+Math.round(dn/tot*100)+' %</p></div>'+(nx<0?'':'<button type="button" class="pri" data-st="'+nx+'">Weiter</button>')+'</div>';
   let lastLv='';h+='<div class="path">';
   STUFEN.forEach((y,i)=>{if(y.lv!==lastLv){h+='</div><div class="stg">'+y.lv+'</div><div class="path">';lastLv=y.lv}
@@ -1320,9 +1372,11 @@ function renderPortal(){const el=$('portal');if(S.area!=='lern'||S.course.view!=
   if(x.tasks.length)h+='<h3>Aufgaben in der Werkstatt</h3>'+x.tasks.map(t=>'<div class="tk"><span class="chk '+(t.done()?'on':'')+'"></span><div><div class="tt">'+t.t+'</div><p>'+t.d+'</p></div><button type="button" class="pri" data-go="'+(t.scen||t.go)+'">'+(t.scen?'Szenario laden':'Werkstatt öffnen')+'</button></div>').join('');
   if(dn===tot)h+='<div class="legal" style="border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)"><b>Alles gelöst.</b> Du hast alle Quizfragen und Aufgaben im Lehrmodell bestanden. Das ist eine Übungsgrundlage, keine Qualifikation. Für echte Arbeit fehlen echte Dateien, passende Tools, Prüfstand-Zugang und die rechtliche Abnahme. Weiter üben kannst du mit frei verfügbaren Demo-Versionen von Editoren und Beispiel-Dateien, ohne ein echtes Fahrzeug zu verändern.</div>'}
  h+=LEG+'</section>';el.innerHTML=h;}
+$('portal').addEventListener('change',e=>{if(e.target.id==='planDate'){S.course.plan=e.target.value||'';save();renderPortal()}});
 $('portal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.back){S.course.open=false;renderPortal();save();window.scrollTo&&window.scrollTo(0,0);return}
- if(b.dataset.st!==undefined){S.course.sel=+b.dataset.st;S.course.open=true;renderPortal();renderChips();save();window.scrollTo&&window.scrollTo(0,0);return}
+ if(b.dataset.ca){cardAct(b.dataset.ca);return}
+ if(b.dataset.back){S.course.open=false;update();save();window.scrollTo&&window.scrollTo(0,0);return}
+ if(b.dataset.st!==undefined){S.course.sel=+b.dataset.st;S.course.open=true;update();save();window.scrollTo&&window.scrollTo(0,0);return}
  if(b.dataset.q){S.course.quiz[b.dataset.q]={pick:+b.dataset.o,t:Date.now()};bump();renderPortal();renderChips();save();return}
  if(b.dataset.retry){S.course.quiz[b.dataset.retry]={reset:true,t:Date.now()};renderPortal();renderChips();save();return}
  if(b.dataset.go){const g=b.dataset.go;if(SC[g]){loadScenario(g);return}if(S.scen)leaveScenario();S.course.view='werk';S.course.mview='edit';update()}});
