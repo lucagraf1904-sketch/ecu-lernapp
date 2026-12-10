@@ -377,7 +377,7 @@ function realMap(k,ys,xs){const m=REAL[k];if(!m.y)return[xs.map(r=>r10(rsl(m.x,m
  return ys.map(q=>{const col=m.x.map((_,c)=>rsl(m.y,m.v.map(row=>row[c]),q));return xs.map(r=>r10(rsl(m.x,col,r)))})}
 
 const pNeed=t=>3+20*t/E.nm;
-let E,base,DEF,ENV={p:1,d:1,egt:0,kn:0};const ENV0={p:1,d:1,egt:0,kn:0};
+let realInit=null,E,base,DEF,ENV={p:1,d:1,egt:0,kn:0};const ENV0={p:1,d:1,egt:0,kn:0};
 function makeDef(){return [
  {id:'wish',name:'Fahrerwunsch',unit:'Nm',yName:'Pedal %',y:PED,step:10,d:0,gen:()=>PED.map(p=>TQ.map(w=>Math.round(w*1.15*Math.pow(p/100,1.15)))),
   info:['Übersetzt Gaspedalstellung und Drehzahl in ein gewünschtes Moment.','Bestimmt Ansprechverhalten und Pedalgefühl. Bei Vollgas liegt er im Original über dem Begrenzer, damit der Begrenzer die Kurve formt.','Allein angehoben bringt er bei Volllast nichts, weil der Momentbegrenzer danach greift. In Teillast wird das Auto nur bissiger.','Nur die oberen Pedalzeilen, meist im Gleichschritt mit dem Begrenzer.']},
@@ -455,7 +455,7 @@ function applyEngine(id,gear,hw){
  if(E.fuel==='b')E.L={gbw:gw,gbc:gc,mw:Math.round(e.nm*e.rob),mc:Math.round(e.nm*e.rob*1.15),egw:960,egc:1000};
  else E.L={gbw:gw,gbc:gc,railw:E.railMax,railc:Math.round(E.railMax*1.1),iqw:cg?95:Math.round(E.ipk*1.19),iqc:cg?105:Math.round(E.ipk*1.32),pmw:175,pmc:185};
  DEF=defs();
- const o={};DEF.forEach(m=>o[m.id]=m.gen());orig=o;
+ const rr=E.real;E.real=false;const o={};DEF.forEach(m=>o[m.id]=m.gen());orig=o;realInit=null;if(rr){E.real=true;const t={};DEF.forEach(m=>t[m.id]=m.gen());realInit=t}
  if(E.fuel!=='b'&&!cg){E.L.pmw=999;E.L.pmc=999;const b=sim(orig);const pp=Math.max(...b.map(p=>p.pmax));E.L.pmw=Math.round(pp+26);E.L.pmc=Math.round(pp+36)}
  base=sim(orig);
  const h=hw||{};E.hw=h;
@@ -472,7 +472,7 @@ const CG={id:'cgqb',n:'3.0 TDI BiTDI (CGQB)',car:'Audi A6 C7 mit CGQB 3.0 BiTDI'
  why:'Dein Lernmotor: zwei Lader in Reihe, großzügiges Rail, aber Registeraufladung und Getriebe setzen enge Grenzen.',
  gears:{auto:{n:'8-Gang Tiptronic (ZF 8HP)',w:750,c:800},man:null}};
 ENG.unshift(CG);
-const CGR=Object.assign({},CG,{id:'real',n:'CGQB Originaldatei (echt)',car:'Audi C7 3.0 BiTDI',ecu:'Bosch EDC17CP44 (SW 10SW055629)',lv:3,real:true,why:'Echte Datei von deinem Steuergerät: Raildruck-Soll, Ladedruck-Soll und Momentbegrenzer stammen aus dem Dump (Heuristik ohne A2L, auf die Stützstellen der Lern-App umgerechnet). Die übrigen Kennfelder sind das Lehrmodell, weil sie im Dump nicht sicher gefunden wurden.'});
+const CGR=Object.assign({},CG,{id:'real',n:'CGQB Tuning-Datei (echt)',car:'Audi C7 3.0 BiTDI',ecu:'Bosch EDC17CP44 (SW 10SW055629)',lv:3,real:true,why:'Echte Datei von deinem Steuergerät: Raildruck-Soll, Ladedruck-Soll und Momentbegrenzer stammen aus dem Dump (Heuristik ohne A2L, auf die Stützstellen der Lern-App umgerechnet). Die übrigen Kennfelder sind das Lehrmodell, weil sie im Dump nicht sicher gefunden wurden.'});
 ENG.push(CGR);
 ENG.push(
  {id:'bwa',n:'2.0 TFSI BWA (200 PS)',car:'VW Golf 5 GTI / Audi A3 8P',ecu:'Bosch MED9.1 (Annahme)',fuel:'b',lv:1,cyl:4,kw:147,nm:280,pa:1800,pb:5000,bmax:1800,rob:1.45,revMax:6500,
@@ -512,7 +512,7 @@ const APP='lern';const KEY=APP==='lern'?'ecu-uebung-v2':'ecu-prog-v1';applyEngin
 const clone=o=>JSON.parse(JSON.stringify(o));
 const csum=maps=>{let s=0;DEF.forEach(m=>maps[m.id].forEach(row=>row.forEach(v=>{s=(s+Math.round(v*10))%65536})));return s};
 const WF=['maps','stored','flashed','cur','flashedMaps','flashedBad','dtc','run'];
-const freshWs=()=>({maps:clone(orig),stored:csum(orig),flashed:csum(orig),cur:'lim',flashedMaps:clone(orig),flashedBad:false,dtc:[],run:null});
+const freshWs=()=>({maps:clone(realInit||orig),stored:csum(realInit||orig),flashed:csum(orig),cur:'lim',flashedMaps:clone(orig),flashedBad:false,dtc:[],run:null});
 let S=Object.assign(freshWs(),{done:{},course:{quiz:{},done:{},sel:0,view:'lern'},scen:null,lw:{},ws:{},act:{ctx:'lern',eng:'cgqb'},area:'lern',pv:'garage',progEng:'cgqb'});
 try{const l=JSON.parse(localStorage.getItem(KEY)||(APP==='prog'?localStorage.getItem('ecu-uebung-v2'):null));if(l&&l.maps)S=Object.assign(S,l)}catch(e){}
 S.lw=S.lw||{};S.ws=S.ws||{};S.dyno=S.dyno||{env:{iat:25,alt:0},soak:0,n:0,last:null};
@@ -1097,9 +1097,10 @@ $('scen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 function stash(){const t=S.act.ctx==='lern'?S.lw:(S.ws[S.act.eng]=S.ws[S.act.eng]||{gear:defGear(S.act.eng)});WF.forEach(f=>{t[f]=S[f]})}
 function enterCtx(ctx,eng){
  const w=ctx==='prog'?(S.ws[eng]=S.ws[eng]||{gear:defGear(eng)}):null;
+ const rv=ctx==='prog'&&eng==='real'&&w.v!==2;
  applyEngine(ctx==='prog'?eng:'cgqb',ctx==='prog'?w.gear:null,ctx==='prog'?w.hw:null);
  const t=ctx==='prog'?w:S.lw;
- if(!t.maps)Object.assign(t,freshWs());
+ if(!t.maps||rv){if(rv)w.v=2;Object.assign(t,freshWs())}
  else{let add=false;DEF.forEach(m=>{if(!t.maps[m.id]){t.maps[m.id]=clone(orig[m.id]);add=true}if(!t.flashedMaps[m.id])t.flashedMaps[m.id]=clone(orig[m.id])});
   Object.keys(t.maps).forEach(k=>{if(!DEF.some(m=>m.id===k)){delete t.maps[k];add=true}});Object.keys(t.flashedMaps).forEach(k=>{if(!DEF.some(m=>m.id===k))delete t.flashedMaps[k]});
   if(add){t.stored=csum(t.maps);t.flashed=csum(t.flashedMaps);t.flashedBad=false}
@@ -1136,11 +1137,11 @@ function applyView(){const lernA=S.area==='lern',l=lernA&&S.course.view==='lern'
   $('rail').innerHTML=lernA?'':[['bench','Prüfstand'],['extras','Extras'],['gear','Getriebe'],['fault','Fehler'],['ask','Fragen']].map(x=>'<button type="button" data-n="'+x[0]+'" class="'+(x[0]===pn?'on':'')+'" aria-pressed="'+(x[0]===pn)+'">'+x[1]+(x[0]==='fault'&&nd?'<span class="bdg">'+nd+'</span>':'')+'</button>').join('');
   const wb=$('warnBtn'),wn=[...$('warns').children].filter(x=>x.className),wc=wn.some(x=>x.className==='c');
   wb.hidden=lernA||gar;wb.className='warnbtn'+(wc?' c':'');wb.textContent=wn.length?'⚠ '+wn.length+' Hinweis'+(wn.length>1?'e':'')+' zu Grenzwerten · ansehen':'Keine Grenze überschritten · Grenzwerte ansehen'}
- {const fs=$('fileSw');fs.hidden=!lernA;const rl=S.act.ctx==='prog'&&S.act.eng==='real';fs.innerHTML='<span style="align-self:center">Datei:</span><button type="button" data-f="lern" class="'+(rl?'':'pri')+'" aria-pressed="'+!rl+'">Übungsdatei (simuliert)</button><button type="button" data-f="real" class="'+(rl?'pri':'')+'" aria-pressed="'+rl+'">Echte Datei S7292270 (EDC17CP44)</button>'}
+ {const fs=$('fileSw');fs.hidden=!lernA;const rl=S.act.ctx==='prog'&&S.act.eng==='real';fs.innerHTML='<span style="align-self:center">Datei:</span><button type="button" data-f="lern" class="'+(rl?'':'pri')+'" aria-pressed="'+!rl+'">Übungsdatei (simuliert)</button><button type="button" data-f="real" class="'+(rl?'pri':'')+'" aria-pressed="'+rl+'">Echte Datei S7292270 (Probevergleich)</button>'}
  $('aL').classList.toggle('on',lernA);$('aP').classList.toggle('on',!lernA);$('aL').setAttribute('aria-pressed',lernA);$('aP').setAttribute('aria-pressed',!lernA);
- $('hdFile').textContent=S.act.ctx==='lern'?'A6 C7 · CGQB 3.0 BiTDI 230 kW / 650 Nm · EDC17 · uebung_original.bin (simuliert)':E.car+' · '+E.n+' · '+E.kw+' kW / '+E.nm+' Nm · '+E.ecu+' · '+(E.real?'S7292270-4dfca330.bin (Auszug)':E.id+'_original.bin (simuliert)');
+ $('hdFile').textContent=S.act.ctx==='lern'?'A6 C7 · CGQB 3.0 BiTDI 230 kW / 650 Nm · EDC17 · uebung_original.bin (simuliert)':E.car+' · '+E.n+' · '+E.kw+' kW / '+E.nm+' Nm · '+E.ecu+' · '+(E.real?'S7292270-4dfca330.bin (Auszug, Vergleich gegen Lehrmodell-Original)':E.id+'_original.bin (simuliert)');
  $('chainNote').textContent=E.fuel==='b'?'Ablauf im Steuergerät: Fahrerwunsch → Momentbegrenzer → Ladedruck-Soll (Luft) → Zündwinkel und Lambda (Klopfgrenze, Abgastemperatur) → Moment. Danach begrenzt bei Automatik das Getriebesteuergerät.':CHAIN_D;
- $('benchNote').textContent=E.real?'Echte Datei: Raildruck-Soll, Ladedruck-Soll und Momentbegrenzer stammen aus dem Dump S7292270-4dfca330.bin (Bosch EDC17CP44). Die Zuordnung ist eine Heuristik ohne A2L und wurde auf die Stützstellen der Lern-App umgerechnet. Fahrerwunsch, Rauchbegrenzer und die übrigen Kennfelder sind Lehrmodell. Prüfstand und Grenzen sind simuliert und nicht für ein echtes Auto geeignet. Die Originaldatei wird nie verändert.':S.act.ctx==='lern'||E.id==='cgqb'?BENCH_CG:'Nennwerte ('+E.kw+' kW, '+E.nm+' Nm) laut Herstellerangaben, nicht einzeln nachgeprüft. Alles andere ist ein vereinfachtes Lehrmodell mit eigenen Annahmen: Kennfeldwerte, Drehmomentverlauf, Lader-, Rail- und Getriebegrenzen, λ, Abgastemperatur, Zylinderdruck, Steuergeräte-Zuordnung. Das sind keine Herstellerdaten. Für ein echtes Auto nichts davon übernehmen.';
+ $('benchNote').textContent=E.real?'Probevergleich: Die echte Datei gilt als Tuning-Stand, das „Original“ ist das Lehrmodell der App, kein echtes Serien-File (anderes Modell, Abweichungen sind teils Modellfehler, nicht Tuning). Raildruck-Soll, Ladedruck-Soll und Momentbegrenzer stammen aus dem Dump S7292270-4dfca330.bin (Bosch EDC17CP44). Die Zuordnung ist eine Heuristik ohne A2L und wurde auf die Stützstellen der Lern-App umgerechnet. Fahrerwunsch, Rauchbegrenzer und die übrigen Kennfelder sind Lehrmodell. Prüfstand und Grenzen sind simuliert und nicht für ein echtes Auto geeignet. Die Originaldatei wird nie verändert.':S.act.ctx==='lern'||E.id==='cgqb'?BENCH_CG:'Nennwerte ('+E.kw+' kW, '+E.nm+' Nm) laut Herstellerangaben, nicht einzeln nachgeprüft. Alles andere ist ein vereinfachtes Lehrmodell mit eigenen Annahmen: Kennfeldwerte, Drehmomentverlauf, Lader-, Rail- und Getriebegrenzen, λ, Abgastemperatur, Zylinderdruck, Steuergeräte-Zuordnung. Das sind keine Herstellerdaten. Für ein echtes Auto nichts davon übernehmen.';
  if(pn==='bench'){drawRun();setIdx(runIdx)}}
 const BENCH_CG=$('benchNote').textContent,CHAIN_D=$('chainNote').textContent;
 function renderGarage(){if(S.area!=='prog')return;const el=$('garage');if(el.hidden)return;
