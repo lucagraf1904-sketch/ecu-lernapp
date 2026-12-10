@@ -300,6 +300,7 @@ body[data-v=lern] #fixCs,body[data-v=lern] #flash,body[data-v=lern] #resetAll,bo
     <div class="box" id="tasksBox" style="margin-top:14px"><h2>Übungen</h2><div id="tasks"></div></div>
   </aside>
   <section class="box" id="mapBox">
+    <div class="tool" id="fileSw" role="group" aria-label="Datei wählen"></div>
     <h2 id="mapTitle"></h2>
     <div class="tool">
       <label>Wert <input id="val" type="number" step="any" value="5"></label>
@@ -370,22 +371,27 @@ const NM0=[0,100,200,300,400,500,600,700,800,900],AIR0=[400,600,800,1000,1100,12
 let NM=NM0,AIR=AIR0,IQB=PED,IQS=PED;
 const soiOpt=(iq,r)=>1+r/1000*1.6+iq*0.04+0.15*Math.max(0,iq-50);
 let railNeed=(iq,r)=>500+iq*10+r*0.1;
+const REAL={"rail":{"x":[560.0,610.0,880.0,1000.0,1250.0,1500.0,1750.0,2000.0,2250.0,2500.0,2750.0,3000.0,3500.0,4000.0,4500.0,5200.0],"y":[2.5,5.0,10.0,15.0,17.5,20.0,22.5,25.0,30.0,35.0,40.0,45.0,50.0,60.0,70.0,80.0],"v":[[318.8,250.0,250.0,270.0,290.0,328.0,355.0,390.0,410.0,424.0,440.0,471.0,500.0,550.0,620.0,670.0],[318.8,250.0,250.0,284.4,330.0,356.0,400.0,416.0,483.0,550.0,640.0,660.0,707.4,742.9,781.7,781.7],[318.8,250.0,250.0,360.0,473.0,514.0,540.0,560.0,600.0,668.0,734.0,763.0,794.0,808.8,831.7,831.7],[371.9,270.0,270.0,410.9,480.0,540.0,615.6,646.0,692.0,773.4,859.0,895.0,910.0,925.0,950.1,950.1],[371.9,330.0,330.0,499.1,570.0,631.2,692.0,733.4,788.0,902.5,989.0,1010.0,1020.0,1037.9,1059.0,1059.0],[399.4,369.4,369.4,572.2,649.5,746.0,802.5,815.1,871.0,965.0,1046.0,1100.0,1110.0,1120.2,1138.5,1138.5],[425.0,400.0,429.0,652.8,750.8,849.4,895.0,925.0,973.0,1064.4,1181.0,1200.8,1199.7,1218.8,1243.4,1243.4],[455.0,450.0,480.0,702.6,783.9,887.4,961.4,990.1,1056.0,1158.0,1271.0,1321.2,1333.2,1355.4,1383.6,1414.0],[455.0,450.0,500.0,764.0,847.0,961.0,1044.0,1137.6,1187.0,1274.8,1354.0,1426.0,1485.6,1513.5,1544.7,1569.0],[455.0,450.0,560.0,800.0,892.6,1003.1,1126.9,1205.0,1253.0,1331.0,1389.0,1487.2,1570.9,1615.3,1657.2,1666.4],[460.0,460.0,600.0,900.0,971.0,1076.0,1219.0,1305.0,1393.8,1429.7,1476.0,1543.0,1633.8,1708.4,1755.9,1860.0],[500.0,500.0,700.0,950.0,1034.5,1146.0,1283.0,1386.0,1429.0,1486.0,1548.0,1635.0,1724.0,1826.0,1915.0,1980.0],[600.0,600.0,800.0,1000.0,1100.0,1150.0,1300.0,1490.0,1570.0,1628.0,1708.0,1766.0,1870.0,2000.0,2000.0,2000.0],[600.0,600.0,800.0,1000.0,1150.0,1300.0,1524.4,1627.4,1709.8,1812.8,1854.0,1935.3,2060.0,2060.0,2060.0,2060.0],[600.0,600.0,800.0,1000.0,1150.0,1300.0,1545.0,1689.2,1812.8,1944.1,2038.4,2080.0,2100.0,2100.0,2100.0,2100.0],[600.0,600.0,800.0,1000.0,1150.0,1300.0,1545.0,1689.2,1812.8,1944.1,2038.4,2080.0,2100.0,2100.0,2100.0,2100.0]]},"bsoll":{"x":[900.0,1000.0,1250.0,1500.0,1750.0,2000.0,2250.0,2500.0,2750.0,3000.0,3500.0,4000.0,4500.0,5000.0,5500.0,5750.0],"y":[2.5,4.0,10.0,15.0,20.0,30.0,40.0,60.0,70.0,85.0],"v":[[1000,1000,1040,1060,1070,1080,1110,1131,1151,1171,1241,1310,1380,1500,1500,1500],[1000,1000,1050,1090,1125,1134,1143,1153,1162,1171,1241,1310,1380,1500,1500,1500],[1000,1030,1070,1125,1180,1203,1226,1249,1272,1295,1323,1352,1380,1500,1500,1500],[1100,1125,1130,1233,1320,1418,1470,1500,1488,1475,1555,1592,1573,1573,1573,1573],[1200,1200,1190,1358,1509,1554,1581,1597,1578,1617,1696,1775,1750,1750,1750,1750],[1550,1550,1556,1609,1791,1860,1870,1858,1870,1882,1906,1930,2000,2044,2060,2092],[1600,1600,1700,1875,2019,2121,2134,2147,2160,2173,2199,2225,2427,2650,2600,2400],[1900,1900,2250,2450,2628,2749,2833,2833,2846,2858,2945,3200,3200,3150,2850,2400],[2200,2200,2515,2684,2904,3121,3226,3282,3290,3300,3334,3391,3274,3200,2984,2400],[2200,2200,2650,2950,3204,3400,3500,3550,3600,3600,3600,3550,3350,3200,3000,2400]]},"lim":{"x":[800.0,1000.0,1200.0,1250.0,1400.0,1500.0,1750.0,2000.0,2250.0,2500.0,2750.0,3000.0,3250.0,3500.0,3750.0,4000.0,4250.0,4500.0,4750.0,5000.0,5100.0,5200.0,5300.0,5400.0,5500.0],"v":[425.0,440.0,585.0,650.0,703.0,722.0,745.0,750.0,750.0,750.0,750.0,750.0,750.0,750.0,735.0,705.0,665.0,618.0,570.0,530.0,517.0,495.0,480.0,309.0,50.0]}};
+function rsl(a,b,x){if(x<=a[0])return b[0];const n=a.length-1;if(x>=a[n])return b[n];let i=0;while(a[i+1]<x)i++;return b[i]+(b[i+1]-b[i])*(x-a[i])/(a[i+1]-a[i])}
+function realMap(k,ys,xs){const m=REAL[k];if(!m.y)return[xs.map(r=>r10(rsl(m.x,m.v,r)))];
+ return ys.map(q=>{const col=m.x.map((_,c)=>rsl(m.y,m.v.map(row=>row[c]),q));return xs.map(r=>r10(rsl(m.x,col,r)))})}
+
 const pNeed=t=>3+20*t/E.nm;
 let E,base,DEF,ENV={p:1,d:1,egt:0,kn:0};const ENV0={p:1,d:1,egt:0,kn:0};
 function makeDef(){return [
  {id:'wish',name:'Fahrerwunsch',unit:'Nm',yName:'Pedal %',y:PED,step:10,d:0,gen:()=>PED.map(p=>TQ.map(w=>Math.round(w*1.15*Math.pow(p/100,1.15)))),
   info:['Übersetzt Gaspedalstellung und Drehzahl in ein gewünschtes Moment.','Bestimmt Ansprechverhalten und Pedalgefühl. Bei Vollgas liegt er im Original über dem Begrenzer, damit der Begrenzer die Kurve formt.','Allein angehoben bringt er bei Volllast nichts, weil der Momentbegrenzer danach greift. In Teillast wird das Auto nur bissiger.','Nur die oberen Pedalzeilen, meist im Gleichschritt mit dem Begrenzer.']},
- {id:'lim',name:'Momentbegrenzer',unit:'Nm',yName:null,y:[0],step:10,d:0,gen:()=>[TQ.slice()],
-  info:['Oberste Momentgrenze über der Drehzahl. Das kleinere Moment aus Fahrerwunsch und Begrenzer gewinnt.','Legt die Form der Drehmomentkurve fest: '+E.nm+' Nm Plateau, danach die Leistungsgrenze von rund '+E.kw+' kW.','Zu hoch: Getriebe und Kupplung überlastet. Meist greifen vorher Rauch- oder Ladedruckgrenzen und das Moment bleibt trotzdem unten.','Stage 1 oft +10 bis +20 %, im Plateau und bei hoher Drehzahl vorsichtiger.']},
+ {id:'lim',name:'Momentbegrenzer',unit:'Nm',yName:null,y:[0],step:10,d:0,gen:()=>E.real?realMap('lim',null,RPM):[TQ.slice()],
+  info:['Oberste Momentgrenze über der Drehzahl. Das kleinere Moment aus Fahrerwunsch und Begrenzer gewinnt.','Legt die Form der Drehmomentkurve fest: '+(E.real?'Plateau laut Dump 750 Nm (der Fahrzeug-Nennwert liegt bei '+E.nm+' Nm, weitere Begrenzer im Steuergerät greifen früher)':E.nm+' Nm Plateau')+', danach fällt die Grenze mit der Drehzahl ab.','Zu hoch: Getriebe und Kupplung überlastet. Meist greifen vorher Rauch- oder Ladedruckgrenzen und das Moment bleibt trotzdem unten.','Stage 1 oft +10 bis +20 %, im Plateau und bei hoher Drehzahl vorsichtiger.']},
  {id:'n2q',name:'Moment → Menge',unit:'mg/Hub',yName:'Moment Nm',y:NM,step:1,d:1,gen:()=>NM.map(n=>RPM.map(r=>r1(n/(E.k*effR(r))))),
   info:['Rechnet das angeforderte Moment in Einspritzmenge pro Hub um (Wirkungsgrad-Kennfeld).','Stimmt es nicht mit der realen Verbrennung überein, weicht das tatsächliche vom angeforderten Moment ab.','Im Lehrmodell korrekt kalibriert. Ändern heißt: gleiches Wunschmoment, aber mehr oder weniger Kraftstoff.','Im Normalfall unverändert lassen und über den Begrenzer arbeiten.']},
  {id:'smoke',name:'Rauchbegrenzer',unit:'mg/Hub',yName:'Luftmasse mg/Hub',y:AIR,step:1,d:1,gen:()=>AIR.map(a=>RPM.map(r=>r1(a/(14.5*lamMin(r))))),
   info:['Höchste erlaubte Einspritzmenge abhängig von der Luftmasse. Damit ist Lambda nach unten begrenzt.','Verhindert Rußwolken, hohe Abgastemperatur und einen schnell zugesetzten Partikelfilter.','Zu weit angehoben: Lambda unter 1,10, schwarzer Rauch, heiße Abgase, DPF lädt schnell.','Zuerst mehr Luft (Ladedruck), dann die Menge nachziehen. Lambda bei Volllast nicht unter etwa 1,10.']},
- {id:'bsoll',name:'Ladedruck-Soll',unit:'hPa abs',yName:'Menge mg/Hub',y:IQB,step:10,d:0,gen:()=>IQB.map(q=>RPM.map((r,j)=>r10(1000+(BFULL[j]-1000)*Math.pow(Math.min(1,q/E.iqf),0.8)))),
+ {id:'bsoll',name:'Ladedruck-Soll',unit:'hPa abs',yName:'Menge mg/Hub',y:IQB,step:10,d:0,gen:()=>E.real?realMap('bsoll',IQB,RPM):IQB.map(q=>RPM.map((r,j)=>r10(1000+(BFULL[j]-1000)*Math.pow(Math.min(1,q/E.iqf),0.8)))),
   info:['Zieldruck im Saugrohr, abhängig von Einspritzmenge und Drehzahl.','Mehr Ladedruck bedeutet mehr Luftmasse, damit erlaubt der Rauchbegrenzer mehr Menge bei gleichem Lambda.','Beide Lader zusammen haben eine Grenze (Umschaltung kleiner VTG-Lader auf großen Lader). Liegt das Soll darüber, entsteht eine Regelabweichung und Notlauf.','Meist +200 bis +300 hPa im Volllastbereich, Abstand zur Ladergrenze halten.']},
  {id:'blim',name:'Ladedruck-Limit',unit:'hPa abs',yName:null,y:[0],step:10,d:0,gen:()=>[BFULL.map(v=>v+100)],
   info:['Obergrenze für das Ladedruck-Soll über der Drehzahl.','Wird nur das Soll angehoben, schneidet dieses Limit es wieder ab.','Zu hoch: Lader dreht über, Regelabweichung, Notlauf.','Im Gleichschritt mit dem Soll anheben.']},
- {id:'rail',name:'Raildruck-Soll',unit:'bar',yName:'Menge mg/Hub',y:IQS,step:10,d:0,gen:()=>IQS.map(q=>RPM.map(r=>Math.min(E.railMax,r10((railNeed(q,r))*1.15)))),
+ {id:'rail',name:'Raildruck-Soll',unit:'bar',yName:'Menge mg/Hub',y:IQS,step:10,d:0,gen:()=>E.real?realMap('rail',IQS,RPM):IQS.map(q=>RPM.map(r=>Math.min(E.railMax,r10((railNeed(q,r))*1.15)))),
   info:['Zieldruck im Common-Rail, abhängig von Menge und Drehzahl.','Genug Druck zerstäubt die größere Menge sauber. Zu wenig Druck verschlechtert Verbrennung, Moment und Rauch.','Systemgrenze liegt bei '+E.railMax+' bar (Lehrmodell-Annahme). Darüber droht Überlast von Hochdruckpumpe und Injektoren.','Bei mehr Menge die obersten Zeilen etwas anheben, aber nicht über '+E.railMax+' bar.']},
  {id:'soi',name:'Spritzbeginn',unit:'°KW v. OT',yName:'Menge mg/Hub',y:IQS,step:0.5,d:1,gen:()=>IQS.map(q=>RPM.map(r=>r1(soiOpt(Math.min(q,E.soiCap),r)))),
   info:['Zeitpunkt der Haupteinspritzung vor dem oberen Totpunkt.','Früher: besserer Wirkungsgrad, kühleres Abgas, aber höherer Zylinderdruck und lautere Verbrennung. Später: heißeres Abgas, weniger Moment.','Die obersten Mengenzeilen (90 und 100 mg) sind im Original flach, weil dort nie gefahren wird. Mit mehr Menge wird der Spritzbeginn dort relevant.','Mengenzeilen ab 85 mg um 1 bis 2 Grad früher, Zylinderdruck beobachten.']}
@@ -421,17 +427,17 @@ const ENG=[
 const LVN=['','Einstieg','Leicht','Mittel','Schwer','Sehr schwer'];
 const defGear=id=>{const e=ENG.find(x=>x.id===id);return e&&e.gears&&e.gears.auto?'auto':'man'};
 function applyEngine(id,gear,hw){
- const e=id==='cgqb'?CG:ENG.find(x=>x.id===id)||CG;E=Object.assign({},e);E.fuel=e.fuel||'d';RPM=E.fuel==='b'?RPMP:RPMD;E.am=1;E.eo=0;E.kn=0;E.fp=1;
+ const cg=id==='cgqb'||id==='real';const e=id==='cgqb'?CG:ENG.find(x=>x.id===id)||CG;E=Object.assign({},e);E.real=id==='real';E.fuel=e.fuel||'d';RPM=E.fuel==='b'?RPMP:RPMD;E.am=1;E.eo=0;E.kn=0;E.fp=1;
  if(E.fuel==='b'){
   TQ=tqCurve(e.nm,e.kw,e.pa,e.pb);const prof=[0.62,0.9,1,1,1,0.98,0.95,0.9,0.85,0.8,0.75];
   BFULL=prof.map(p=>r10(1000+(e.bmax-1000)*p));TMAX=BFULL.map(b=>r10(b*1.22));
   const st=Math.ceil(e.nm*1.35/9/50)*50;NM=Array.from({length:10},(_,i)=>i*st);AIR=AIR0;IQB=IQS=PED;
   E.limp=Math.round(0.4*e.nm/10)*10;E.k=0;E.rs=1;E.iqf=65;E.soiCap=85;E.railMax=0;
  }else{
- E.k=id==='cgqb'?8.17:Math.round(1.362*e.cyl*100)/100;
- TQ=id==='cgqb'?T0:tqCurve(e.nm,e.kw,e.pa,e.pb);
+ E.k=cg?8.17:Math.round(1.362*e.cyl*100)/100;
+ TQ=cg?T0:tqCurve(e.nm,e.kw,e.pa,e.pb);
  const iq=TQ.map((t,j)=>t/(E.k*effR(RPM[j]))),ipk=Math.max(...iq);E.ipk=ipk;
- if(id==='cgqb'){BFULL=BF0;TMAX=TM0;E.iqf=65;E.soiCap=85;E.rs=1;AIR=AIR0;IQB=IQS=PED;NM=NM0;E.limp=260}
+ if(cg){BFULL=BF0;TMAX=TM0;E.iqf=65;E.soiCap=85;E.rs=1;AIR=AIR0;IQB=IQS=PED;NM=NM0;E.limp=260}
  else{const iq0=T0.map((t,j)=>t/(8.17*effR(RPM[j])));
   BFULL=iq.map((v,j)=>Math.max(1400,r10(BF0[j]*v/iq0[j])));TMAX=BFULL.map((b,j)=>r10(TM0[j]/BF0[j]*b));
   E.iqf=Math.round(65*ipk/79.5);E.soiCap=Math.round(ipk*1.07);
@@ -447,10 +453,10 @@ function applyEngine(id,gear,hw){
  E.gn=g?g.n:'Getriebe (Lernmodell)';E.gl=gear==='man'?'Kupplung':'Getriebe';
  const gw=g?g.w:750,gc=g?g.c:800;
  if(E.fuel==='b')E.L={gbw:gw,gbc:gc,mw:Math.round(e.nm*e.rob),mc:Math.round(e.nm*e.rob*1.15),egw:960,egc:1000};
- else E.L={gbw:gw,gbc:gc,railw:E.railMax,railc:Math.round(E.railMax*1.1),iqw:id==='cgqb'?95:Math.round(E.ipk*1.19),iqc:id==='cgqb'?105:Math.round(E.ipk*1.32),pmw:175,pmc:185};
+ else E.L={gbw:gw,gbc:gc,railw:E.railMax,railc:Math.round(E.railMax*1.1),iqw:cg?95:Math.round(E.ipk*1.19),iqc:cg?105:Math.round(E.ipk*1.32),pmw:175,pmc:185};
  DEF=defs();
  const o={};DEF.forEach(m=>o[m.id]=m.gen());orig=o;
- if(E.fuel!=='b'&&id!=='cgqb'){E.L.pmw=999;E.L.pmc=999;const b=sim(orig);const pp=Math.max(...b.map(p=>p.pmax));E.L.pmw=Math.round(pp+26);E.L.pmc=Math.round(pp+36)}
+ if(E.fuel!=='b'&&!cg){E.L.pmw=999;E.L.pmc=999;const b=sim(orig);const pp=Math.max(...b.map(p=>p.pmax));E.L.pmw=Math.round(pp+26);E.L.pmc=Math.round(pp+36)}
  base=sim(orig);
  const h=hw||{};E.hw=h;
  if(Object.keys(h).length){
@@ -466,6 +472,8 @@ const CG={id:'cgqb',n:'3.0 TDI BiTDI (CGQB)',car:'Audi A6 C7 mit CGQB 3.0 BiTDI'
  why:'Dein Lernmotor: zwei Lader in Reihe, großzügiges Rail, aber Registeraufladung und Getriebe setzen enge Grenzen.',
  gears:{auto:{n:'8-Gang Tiptronic (ZF 8HP)',w:750,c:800},man:null}};
 ENG.unshift(CG);
+const CGR=Object.assign({},CG,{id:'real',n:'CGQB Originaldatei (echt)',car:'Audi C7 3.0 BiTDI',ecu:'Bosch EDC17CP44 (SW 10SW055629)',lv:3,real:true,why:'Echte Datei von deinem Steuergerät: Raildruck-Soll, Ladedruck-Soll und Momentbegrenzer stammen aus dem Dump (Heuristik ohne A2L, auf die Stützstellen der Lern-App umgerechnet). Die übrigen Kennfelder sind das Lehrmodell, weil sie im Dump nicht sicher gefunden wurden.'});
+ENG.push(CGR);
 ENG.push(
  {id:'bwa',n:'2.0 TFSI BWA (200 PS)',car:'VW Golf 5 GTI / Audi A3 8P',ecu:'Bosch MED9.1 (Annahme)',fuel:'b',lv:1,cyl:4,kw:147,nm:280,pa:1800,pb:5000,bmax:1800,rob:1.45,revMax:6500,
   why:'Einstieg unter den Benzinern: einfacher Turbo-Vierzylinder, großzügige Klopfreserve, übersichtliche Kennfelder.',
@@ -826,9 +834,9 @@ function update(){
  $('warns').innerHTML=w.length?w.map(x=>'<li class="'+x[0]+'"><span class="mono">'+x[1]+(typeof x[1]==='number'?'/min':'')+'</span>: '+esc(x[2])+'</li>').join(''):'<li>Keine Grenze überschritten.</li>';
  const cl=(v,wv,cv,inv)=>inv?(v<cv?'c':v<wv?'w':''):(v>cv?'c':v>wv?'w':'');
  $('log').innerHTML=E.fuel==='b'?logP(res,cl):'<tr><th>1/min</th><th>Nm</th><th>kW</th><th>mg</th><th>Lade Soll/Ist</th><th>Rail</th><th>λ</th><th>AGT °C</th><th>pmax</th><th class="t">begrenzt durch</th></tr>'+res.map(p=>'<tr><td>'+p.r+'</td><td>'+Math.round(p.tq)+'</td><td>'+Math.round(p.kw)+'</td><td>'+p.iq.toFixed(1)+'</td><td class="'+(p.limp?'c':p.turbo>0.97?'w':'')+'">'+Math.round(p.tgt)+'/'+Math.round(p.act)+'</td><td class="'+(p.rail>2000?'w':p.def>60?'w':'')+'">'+Math.round(p.rail)+'</td><td class="'+cl(p.lam,1.10,1.05,1)+'">'+p.lam.toFixed(2)+'</td><td class="'+cl(p.egt,800,830)+'">'+Math.round(p.egt)+'</td><td class="'+cl(p.pmax,175,185)+'">'+Math.round(p.pmax)+'</td><td class="t">'+p.by+(p.bcut?' · Ladedr.-Limit':'')+'</td></tr>').join('');
- TASKS.forEach((t,i)=>{if(S.area==='lern'&&!S.scen&&t.ok(res,w))S.done[i]=true});
+ TASKS.forEach((t,i)=>{if(S.area==='lern'&&S.act.ctx==='lern'&&!S.scen&&t.ok(res,w))S.done[i]=true});
  $('tasks').innerHTML=TASKS.map((t,i)=>'<div class="task"><div class="h"><span class="chk '+(S.done[i]?'on':'')+'"></span><span>'+(i+1)+'. '+t.t+'</span></div><p>'+t.d+'</p></div>').join('')+'<p class="note">Ein erledigter Haken bleibt gesetzt. „Alles zurücksetzen“ setzt auch die Übungen zurück.</p>';
- if(S.area==='lern'){renderScen(res,w);checkCh(res,w);renderGuide(res,w)}renderCar();applyView();renderGarage();renderProgBar();renderGear();renderExtras();renderRun();renderMaps();renderGrid();chart(res);renderPortal();renderChips();save()}
+ if(S.area==='lern'&&S.act.ctx==='lern'){renderScen(res,w);checkCh(res,w);renderGuide(res,w)}renderCar();applyView();renderGarage();renderProgBar();renderGear();renderExtras();renderRun();renderMaps();renderGrid();chart(res);renderPortal();renderChips();save()}
 function dlg(html){$('dlgBody').innerHTML=html;try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}}
 $('dlgOk').onclick=()=>{try{$('dlg').close()}catch(e){$('dlg').removeAttribute('open')}};
 $('maps').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.cur=b.dataset.m;sel={r0:0,c0:0,r1:0,c1:0};update()};
@@ -860,7 +868,7 @@ $('diff').onchange=renderGrid;
 $('fixCs').onclick=()=>{S.stored=csum(S.maps);update()};
 $('flash').onclick=()=>doFlash(false);
 $('dlgBody').addEventListener('click',e=>{if(e.target.id==='forceFlash'){try{$('dlg').close()}catch(x){$('dlg').removeAttribute('open')}doFlash(true)}});
-$('resetAll').onclick=()=>{const cur=S.cur;Object.assign(S,freshWs(),{cur});if(S.area==='lern'){S.done={};S.scen=null;delete S.guide}else if(S.ws[S.act.eng])S.ws[S.act.eng].opts={};hist=[];update()};
+$('resetAll').onclick=()=>{const cur=S.cur;Object.assign(S,freshWs(),{cur});if(S.area==='lern'&&S.act.ctx==='lern'){S.done={};S.scen=null;delete S.guide}else if(S.ws[S.act.eng])S.ws[S.act.eng].opts={};hist=[];update()};
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const m=curDef(),D=S.maps[m.id];
  if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&/^[0-9.,]$/.test(e.key)){e.preventDefault();startEdit(e.key===','?'.':e.key);return}
  if(e.key==='Enter'){e.preventDefault();startEdit();return}
@@ -1100,11 +1108,13 @@ function enterCtx(ctx,eng){
  hist=[];sel={r0:0,c0:0,r1:0,c1:0};ed=null}
 function setArea(a){if(a===S.area||APP==='lern')return;stash();S.area=a;if(a==='lern')enterCtx('lern');else{enterCtx('prog',S.progEng||'cgqb');S.pv=S.pv||'garage'}update();window.scrollTo&&window.scrollTo(0,0)}
 function pickEngine(id){stash();enterCtx('prog',id);S.area='prog';S.pv='edit';update();window.scrollTo&&window.scrollTo(0,0)}
+function setFile(f){const rl=S.act.ctx==='prog'&&S.act.eng==='real';if((f==='real')===rl)return;stash();if(f==='real')enterCtx('prog','real');else enterCtx('lern');update()}
+$('fileSw').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.f)setFile(b.dataset.f)});
 function setGear(g){stash();S.ws[S.act.eng].gear=g;enterCtx('prog',S.act.eng);update()}
 function go(n){if(S.area==='lern'){if(n==='home'||n==='cards'){S.course.view='lern';S.course.open=false;S.course.pm=n}else if(n==='lern'){S.course.view='lern';S.course.open=false;S.course.pm='path'}else if(n==='rev'){S.course.view='lern';S.course.sel=STUFEN.length;S.course.open=true}else{S.course.view='werk';S.course.mview=n}}else if(n==='garage'){S.pv='garage';S.panel=null}else if(n==='edit'){S.pv='edit';S.panel=null}else{S.pv='edit';S.panel=n}update();if(S.area==='lern'||n==='garage')window.scrollTo&&window.scrollTo(0,0)}
 function applyView(){const lernA=S.area==='lern',l=lernA&&S.course.view==='lern';if(!lernA&&(S.pv==='bench'||S.pv==='extras'||S.pv==='ask')){S.panel=S.pv;S.pv='edit'}const pv=S.pv||'garage',gar=!lernA&&pv==='garage',pn=(!lernA&&!gar)?(S.panel||''):(lernA&&!l&&(S.course.mview||'edit')==='edit'?'coach':'');
- $('portal').hidden=!l;$('scen').hidden=!lernA||l||!S.scen;$('guide').hidden=!lernA||l||!!S.scen;$('garage').hidden=!gar;document.querySelectorAll('#sidePanel .pp').forEach(e=>{e.hidden=e.dataset.p!==pn});$('benchBox').hidden=!lernA;$('progBar').hidden=lernA||gar;
- document.querySelector('main').hidden=l||gar;$('tasksBox').hidden=!lernA;$('ask').hidden=false;
+ $('portal').hidden=!l;const pr=S.act.ctx==='lern';$('scen').hidden=!lernA||l||!S.scen||!pr;$('guide').hidden=!lernA||l||!!S.scen||!pr;$('garage').hidden=!gar;document.querySelectorAll('#sidePanel .pp').forEach(e=>{e.hidden=e.dataset.p!==pn});$('benchBox').hidden=!lernA;$('progBar').hidden=lernA||gar;
+ document.querySelector('main').hidden=l||gar;$('tasksBox').hidden=!lernA||!pr;$('ask').hidden=false;
  const m=lernA?(S.course.mview||'edit'):'prog';
  document.body.dataset.p=lernA?'':'1';document.body.dataset.g=gar?'1':'0';document.body.dataset.pp=pn;document.body.dataset.v=l?'lern':'werk';document.body.dataset.m=m;
  const items=lernA?[['home','Start'],['lern','Pfad'],['cards','Karten'],['edit','Üben'],['bench','Prüfstand'],['ask','Fragen']]:[['edit','Editor'],['bench','Prüfstand'],['extras','Extras'],['gear','Getriebe'],['fault','Fehler']];
@@ -1126,10 +1136,11 @@ function applyView(){const lernA=S.area==='lern',l=lernA&&S.course.view==='lern'
   $('rail').innerHTML=lernA?'':[['bench','Prüfstand'],['extras','Extras'],['gear','Getriebe'],['fault','Fehler'],['ask','Fragen']].map(x=>'<button type="button" data-n="'+x[0]+'" class="'+(x[0]===pn?'on':'')+'" aria-pressed="'+(x[0]===pn)+'">'+x[1]+(x[0]==='fault'&&nd?'<span class="bdg">'+nd+'</span>':'')+'</button>').join('');
   const wb=$('warnBtn'),wn=[...$('warns').children].filter(x=>x.className),wc=wn.some(x=>x.className==='c');
   wb.hidden=lernA||gar;wb.className='warnbtn'+(wc?' c':'');wb.textContent=wn.length?'⚠ '+wn.length+' Hinweis'+(wn.length>1?'e':'')+' zu Grenzwerten · ansehen':'Keine Grenze überschritten · Grenzwerte ansehen'}
+ {const fs=$('fileSw');fs.hidden=!lernA;const rl=S.act.ctx==='prog'&&S.act.eng==='real';fs.innerHTML='<span style="align-self:center">Datei:</span><button type="button" data-f="lern" class="'+(rl?'':'pri')+'" aria-pressed="'+!rl+'">Übungsdatei (simuliert)</button><button type="button" data-f="real" class="'+(rl?'pri':'')+'" aria-pressed="'+rl+'">Echte Datei S7292270 (EDC17CP44)</button>'}
  $('aL').classList.toggle('on',lernA);$('aP').classList.toggle('on',!lernA);$('aL').setAttribute('aria-pressed',lernA);$('aP').setAttribute('aria-pressed',!lernA);
- $('hdFile').textContent=lernA||E.id==='cgqb'&&lernA?'A6 C7 · CGQB 3.0 BiTDI 230 kW / 650 Nm · EDC17 · uebung_original.bin (simuliert)':E.car+' · '+E.n+' · '+E.kw+' kW / '+E.nm+' Nm · '+E.ecu+' · '+E.id+'_original.bin (simuliert)';
+ $('hdFile').textContent=S.act.ctx==='lern'?'A6 C7 · CGQB 3.0 BiTDI 230 kW / 650 Nm · EDC17 · uebung_original.bin (simuliert)':E.car+' · '+E.n+' · '+E.kw+' kW / '+E.nm+' Nm · '+E.ecu+' · '+(E.real?'S7292270-4dfca330.bin (Auszug)':E.id+'_original.bin (simuliert)');
  $('chainNote').textContent=E.fuel==='b'?'Ablauf im Steuergerät: Fahrerwunsch → Momentbegrenzer → Ladedruck-Soll (Luft) → Zündwinkel und Lambda (Klopfgrenze, Abgastemperatur) → Moment. Danach begrenzt bei Automatik das Getriebesteuergerät.':CHAIN_D;
- $('benchNote').textContent=lernA||E.id==='cgqb'?BENCH_CG:'Nennwerte ('+E.kw+' kW, '+E.nm+' Nm) laut Herstellerangaben, nicht einzeln nachgeprüft. Alles andere ist ein vereinfachtes Lehrmodell mit eigenen Annahmen: Kennfeldwerte, Drehmomentverlauf, Lader-, Rail- und Getriebegrenzen, λ, Abgastemperatur, Zylinderdruck, Steuergeräte-Zuordnung. Das sind keine Herstellerdaten. Für ein echtes Auto nichts davon übernehmen.';
+ $('benchNote').textContent=E.real?'Echte Datei: Raildruck-Soll, Ladedruck-Soll und Momentbegrenzer stammen aus dem Dump S7292270-4dfca330.bin (Bosch EDC17CP44). Die Zuordnung ist eine Heuristik ohne A2L und wurde auf die Stützstellen der Lern-App umgerechnet. Fahrerwunsch, Rauchbegrenzer und die übrigen Kennfelder sind Lehrmodell. Prüfstand und Grenzen sind simuliert und nicht für ein echtes Auto geeignet. Die Originaldatei wird nie verändert.':S.act.ctx==='lern'||E.id==='cgqb'?BENCH_CG:'Nennwerte ('+E.kw+' kW, '+E.nm+' Nm) laut Herstellerangaben, nicht einzeln nachgeprüft. Alles andere ist ein vereinfachtes Lehrmodell mit eigenen Annahmen: Kennfeldwerte, Drehmomentverlauf, Lader-, Rail- und Getriebegrenzen, λ, Abgastemperatur, Zylinderdruck, Steuergeräte-Zuordnung. Das sind keine Herstellerdaten. Für ein echtes Auto nichts davon übernehmen.';
  if(pn==='bench'){drawRun();setIdx(runIdx)}}
 const BENCH_CG=$('benchNote').textContent,CHAIN_D=$('chainNote').textContent;
 function renderGarage(){if(S.area!=='prog')return;const el=$('garage');if(el.hidden)return;
